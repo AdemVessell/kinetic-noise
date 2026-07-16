@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KM-7 · KINETIC MASK UNIT — RECOVERED</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Special+Elite&display=swap");
+
+  :root {
+    --bg0: #0a0907;
+    --bg1: #12100c;
+    --metal0: #1a1712;
+    --metal1: #242018;
+    --metal2: #2e2a20;
+    --metal3: #3a3428;
+    --edge: #0c0a08;
+    --scratch: rgba(255, 240, 200, 0.04);
+    --rust: #6b3a22;
+    --rust-hot: #8a4a28;
+    --patina: #3d4a3a;
+    --text: #c8b89a;
+    --text-bright: #e8dcc0;
+    --muted: #7a6e58;
+    --faint: #534a3a;
+    --phosphor: #c4a35a;
+    --phosphor-dim: #8a7340;
+    --phosphor-glow: rgba(196, 163, 90, 0.35);
+    --amber: #d4a017;
+    --amber-hot: #f0c040;
+    --olive: #5c6b3a;
+    --ok: #7a9a4a;
+    --warn: #c47a20;
+    --danger: #a04030;
+    --danger-hot: #c05038;
+    --panel-border: #0f0d0a;
+    --inset: inset 0 1px 0 rgba(255,230,180,0.06), inset 0 -1px 0 rgba(0,0,0,0.55);
+    --raised: 0 1px 0 rgba(255,230,180,0.07), 0 2px 4px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,230,180,0.05);
+    --font: "Special Elite", "Courier New", Courier, monospace;
+    --mono: "Share Tech Mono", "Courier New", monospace;
+    --radius: 2px;
+    --radius-sm: 1px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg0);
+    color: var(--text);
+    font-family: var(--font);
+    overflow: hidden;
+  }
+
+  /* Workshop floor + dust + scratches */
+  body {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(60, 45, 25, 0.25), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(40, 20, 10, 0.35), transparent 50%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 3px
+      ),
+      linear-gradient(165deg, #14110c 0%, #0a0907 40%, #0d0b08 100%);
+  }
+
+  /* Global film grain overlay */
+  body::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Vignette */
+  body::after {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9997;
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.55) 100%);
+  }
+
+  .app {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) 1fr minmax(260px, 300px);
+    grid-template-rows: auto 1fr;
+    height: 100vh;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Chassis header ── */
+  header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px 12px 16px;
+    border-bottom: 3px solid var(--edge);
+    background:
+      linear-gradient(180deg, #2a251c 0%, #1c1914 45%, #15130f 100%);
+    box-shadow:
+      var(--inset),
+      0 4px 12px rgba(0,0,0,0.6),
+      inset 0 -2px 0 rgba(107, 58, 34, 0.25);
+    z-index: 10;
+    position: relative;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(196,163,90,0.15) 20%,
+      rgba(196,163,90,0.08) 50%,
+      transparent 100%);
+  }
+
+  /* Rivets */
+  header::after {
+    content: "◉";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.55rem;
+    color: #1a1510;
+    text-shadow: 0 1px 0 rgba(255,230,180,0.08);
+    letter-spacing: 18px;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 2px;
+    background:
+      radial-gradient(circle at 35% 30%, #4a4030, #1a1610 70%),
+      linear-gradient(145deg, #3a3228, #12100c);
+    border: 2px solid #0c0a08;
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.7),
+      inset 0 -1px 0 rgba(255,220,160,0.06),
+      0 0 0 1px #2a241c,
+      0 2px 6px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--phosphor-dim);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--phosphor-glow), inset 0 0 6px var(--phosphor-glow);
+    opacity: 0.85;
+  }
+
+  .logo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(105deg, transparent, transparent 3px, rgba(0,0,0,0.15) 3px, rgba(0,0,0,0.15) 4px),
+      linear-gradient(180deg, rgba(255,200,100,0.06), transparent 40%);
+  }
+
+  .brand h1 {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 #000;
+  }
+
+  .brand h1 span {
+    display: block;
+    font-family: var(--font);
+    font-size: 0.68rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: none;
+    margin-top: 3px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-right: 28px;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    color: var(--phosphor);
+    background: #0e0c09;
+    border: 1px solid #2a2418;
+    padding: 4px 9px;
+    border-radius: 1px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .badge.live {
+    color: var(--ok);
+    border-color: #3a4a28;
+    text-shadow: 0 0 8px rgba(122, 154, 74, 0.5);
+    animation: blink 1.8s step-end infinite;
+  }
+
+  .badge.paused {
+    color: var(--warn);
+    border-color: #5a3a18;
+    animation: none;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  /* ── Side panels = rack modules ── */
+  .panel {
+    background:
+      linear-gradient(90deg, rgba(0,0,0,0.25) 0%, transparent 8px),
+      linear-gradient(180deg, #1a1712 0%, #14110d 100%);
+    border-right: 3px solid var(--edge);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px 10px;
+    box-shadow: inset -4px 0 12px rgba(0,0,0,0.35);
+  }
+
+  .panel.right {
+    border-right: none;
+    border-left: 3px solid var(--edge);
+    background:
+      linear-gradient(270deg, rgba(0,0,0,0.25) 0%, transparent 8px),
+      linear-gradient(180deg, #1a1712 0%, #14110d 100%);
+    box-shadow: inset 4px 0 12px rgba(0,0,0,0.35);
+  }
+
+  .panel::-webkit-scrollbar { width: 7px; }
+  .panel::-webkit-scrollbar-track { background: #0c0a08; }
+  .panel::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #3a3428, #2a241c);
+    border: 1px solid #0c0a08;
+  }
+
+  /* ── Module cards ── */
+  .section {
+    margin-bottom: 12px;
+    border: 2px solid #0c0a08;
+    border-radius: 1px;
+    background:
+      linear-gradient(180deg, #221e18 0%, #191611 100%);
+    overflow: hidden;
+    box-shadow:
+      var(--raised),
+      inset 0 0 0 1px rgba(255,220,160,0.03);
+    position: relative;
+  }
+
+  .section::before,
+  .section::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #4a4030, #1a1510);
+    box-shadow: 0 0 0 1px #0c0a08, inset 0 1px 0 rgba(255,220,160,0.1);
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .section::before { left: 7px; }
+  .section::after { right: 7px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px 10px 16px;
+    cursor: pointer;
+    user-select: none;
+    background:
+      linear-gradient(180deg, #2c261e 0%, #1f1b15 100%);
+    border-bottom: 1px solid #0c0a08;
+    box-shadow: inset 0 1px 0 rgba(255,220,160,0.05);
+  }
+
+  .section-head:hover {
+    background: linear-gradient(180deg, #322c22 0%, #221e16 100%);
+  }
+
+  .section-head h2 {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--phosphor);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-shadow: 0 0 10px var(--phosphor-glow);
+  }
+
+  .section-head h2 .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--phosphor-dim);
+    box-shadow: none;
+    border: 1px solid #0c0a08;
+  }
+
+  .section-head .chev {
+    color: var(--faint);
+    transition: transform 0.15s ease;
+    font-size: 0.65rem;
+    font-family: var(--mono);
+  }
+
+  .section.collapsed .chev { transform: rotate(-90deg); }
+  .section.collapsed .section-body { display: none; }
+  .section.collapsed .section-head { border-bottom: none; }
+
+  .section-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0,0,0,0.03) 1px,
+        rgba(0,0,0,0.03) 2px
+      );
+  }
+
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: var(--mono);
+  }
+
+  .field label .val {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--amber-hot);
+    text-shadow: 0 0 6px rgba(212, 160, 23, 0.35);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Analog sliders ── */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 1px;
+    background:
+      linear-gradient(180deg, #0c0a08 0%, #1a1610 40%, #0c0a08 100%);
+    border: 1px solid #0c0a08;
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.8),
+      0 1px 0 rgba(255,220,160,0.04);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 22px;
+    border-radius: 1px;
+    background:
+      linear-gradient(90deg, #4a4030 0%, #2a241c 40%, #3a3228 60%, #1a1610 100%);
+    border: 1px solid #0c0a08;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.7),
+      inset 0 1px 0 rgba(255,220,160,0.12),
+      inset 0 -1px 0 rgba(0,0,0,0.4);
+    cursor: grab;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 22px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, #4a4030, #1a1610);
+    border: 1px solid #0c0a08;
+    cursor: grab;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: #0a0907;
+    border: 1px solid #0c0a08;
+    color: var(--phosphor);
+    border-radius: 1px;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    outline: none;
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,0.85),
+      0 1px 0 rgba(255,220,160,0.03);
+    text-shadow: 0 0 8px var(--phosphor-glow);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--phosphor-dim);
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,0.85),
+      0 0 0 1px rgba(196, 163, 90, 0.2);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 64px;
+    letter-spacing: 0.06em;
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%238a7340'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a7340' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-color: #0a0907;
+    padding-right: 28px;
+  }
+
+  option {
+    background: #1a1712;
+    color: var(--text);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  /* ── Physical buttons ── */
+  button, .btn {
+    appearance: none;
+    border: 2px solid #0c0a08;
+    background:
+      linear-gradient(180deg, #3a3428 0%, #2a241c 48%, #1e1a14 52%, #18140f 100%);
+    color: var(--text);
+    border-radius: 1px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter 0.1s, box-shadow 0.1s, transform 0.08s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow:
+      var(--raised),
+      inset 0 1px 0 rgba(255,220,160,0.08);
+    text-shadow: 0 1px 0 #000;
+  }
+
+  button:hover {
+    filter: brightness(1.12);
+    color: var(--text-bright);
+  }
+
+  button:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 6px rgba(0,0,0,0.7),
+      0 0 0 1px #0c0a08;
+    filter: brightness(0.95);
+  }
+
+  button.primary {
+    background:
+      linear-gradient(180deg, #4a3a20 0%, #3a2c14 48%, #2a1e0c 52%, #1e160a 100%);
+    color: var(--amber-hot);
+    border-color: #1a1208;
+    text-shadow: 0 0 8px rgba(240, 192, 64, 0.3), 0 1px 0 #000;
+    box-shadow:
+      var(--raised),
+      inset 0 1px 0 rgba(255,200,80,0.12);
+  }
+
+  button.primary:hover {
+    filter: brightness(1.15);
+  }
+
+  button.accent {
+    background:
+      linear-gradient(180deg, #3a4030 0%, #2a3020 48%, #1e2418 52%, #161a12 100%);
+    color: #b8c890;
+    border-color: #12180c;
+    text-shadow: 0 0 6px rgba(122, 154, 74, 0.3), 0 1px 0 #000;
+  }
+
+  button.danger {
+    background: linear-gradient(180deg, #4a2820, #2a1814);
+    border-color: #1a0c0a;
+    color: #d09080;
+  }
+
+  button.ghost {
+    background:
+      linear-gradient(180deg, #2a261e 0%, #1c1914 100%);
+    color: var(--muted);
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .chip {
+    padding: 5px 9px;
+    border-radius: 1px;
+    border: 1px solid #0c0a08;
+    background:
+      linear-gradient(180deg, #2a241c, #1a1610);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,220,160,0.04);
+    transition: color 0.1s, background 0.1s;
+  }
+
+  .chip:hover {
+    color: var(--text);
+    filter: brightness(1.1);
+  }
+
+  .chip.active {
+    color: var(--amber-hot);
+    background:
+      linear-gradient(180deg, #3a2c14, #1e160a);
+    border-color: #2a1e0c;
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.5),
+      0 0 8px rgba(212, 160, 23, 0.15);
+    text-shadow: 0 0 6px rgba(240, 192, 64, 0.35);
+  }
+
+  /* ── CRT stage ── */
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background:
+      radial-gradient(ellipse at center, #1a1610 0%, #0e0c09 70%, #080706 100%);
+    position: relative;
+  }
+
+  .stage-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 2px solid var(--edge);
+    flex-wrap: wrap;
+    background:
+      linear-gradient(180deg, #221e18 0%, #16130f 100%);
+    box-shadow: inset 0 1px 0 rgba(255,220,160,0.04);
+  }
+
+  .stage-toolbar .left,
+  .stage-toolbar .right {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--phosphor-dim);
+    padding: 4px 8px;
+    border-radius: 1px;
+    background: #0a0907;
+    border: 1px solid #1a1610;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .stat strong {
+    color: var(--phosphor);
+    font-weight: 400;
+    text-shadow: 0 0 6px var(--phosphor-glow);
+  }
+
+  .canvas-frame {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    min-height: 0;
+    position: relative;
+  }
+
+  /* Heavy bezel like a found monitor */
+  .canvas-shell {
+    position: relative;
+    border-radius: 6px 6px 10px 10px;
+    padding: 18px 18px 28px;
+    background:
+      linear-gradient(160deg, #2e2a22 0%, #1a1712 35%, #12100c 70%, #1c1914 100%);
+    border: 3px solid #0c0a08;
+    box-shadow:
+      0 20px 50px rgba(0,0,0,0.7),
+      inset 0 2px 0 rgba(255,220,160,0.06),
+      inset 0 -3px 8px rgba(0,0,0,0.5),
+      0 0 0 1px #3a3428;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  /* Bezel screws — four corners */
+  .canvas-shell::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 0 0, #4a4030 0 3px, transparent 3.5px),
+      radial-gradient(circle at 100% 0, #4a4030 0 3px, transparent 3.5px),
+      radial-gradient(circle at 0 100%, #4a4030 0 3px, transparent 3.5px),
+      radial-gradient(circle at 100% 100%, #4a4030 0 3px, transparent 3.5px);
+    opacity: 0.95;
+  }
+  .canvas-shell::after {
+    content: "OPTIC DECK · DO NOT CALIBRATE";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.18em;
+    color: var(--faint);
+    pointer-events: none;
+    text-transform: uppercase;
+  }
+
+  .canvas-inner {
+    background: #000;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #050403;
+    box-shadow:
+      inset 0 0 40px rgba(0,0,0,0.9),
+      inset 0 0 80px rgba(40, 30, 10, 0.15),
+      0 0 0 1px #2a241c;
+  }
+
+  /* CRT scanlines */
+  .canvas-inner::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.12) 2px,
+        rgba(0,0,0,0.12) 3px
+      ),
+      radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.35) 100%);
+    mix-blend-mode: multiply;
+  }
+
+  #mainCanvas {
+    display: block;
+    max-width: min(100%, 72vh);
+    max-height: calc(100vh - 200px);
+    width: auto;
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: crosshair;
+    filter: contrast(1.05) saturate(0.92);
+  }
+
+  .hint-overlay {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    right: 10px;
+    pointer-events: none;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: rgba(196, 163, 90, 0.45);
+    text-shadow: 0 1px 3px #000;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    z-index: 3;
+  }
+
+  .export-bar {
+    padding: 10px 14px 12px;
+    border-top: 2px solid var(--edge);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    background:
+      linear-gradient(180deg, #1a1712 0%, #12100c 100%);
+    box-shadow: inset 0 1px 0 rgba(255,220,160,0.03);
+  }
+
+  .export-bar .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .progress {
+    display: none;
+    height: 6px;
+    width: 100%;
+    background: #0a0907;
+    border: 1px solid #0c0a08;
+    border-radius: 1px;
+    overflow: hidden;
+    margin-top: 6px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.8);
+  }
+
+  .progress.show { display: block; }
+  .progress > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        var(--phosphor-dim),
+        var(--phosphor-dim) 4px,
+        var(--phosphor) 4px,
+        var(--phosphor) 8px
+      );
+    transition: width 0.15s;
+    box-shadow: 0 0 8px var(--phosphor-glow);
+  }
+
+  .help-card {
+    font-size: 0.72rem;
+    font-family: var(--font);
+    color: var(--muted);
+    line-height: 1.55;
+    padding: 9px 10px;
+    border-radius: 1px;
+    background: #0e0c09;
+    border: 1px dashed #3a3020;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.6);
+    letter-spacing: 0.02em;
+  }
+
+  .help-card strong {
+    color: var(--phosphor);
+    font-weight: 400;
+    font-family: var(--mono);
+  }
+
+  .file-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .file-btn input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .swatches {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 1px;
+    border: 2px solid #0c0a08;
+    cursor: pointer;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  .swatch.active {
+    border-color: var(--phosphor);
+    box-shadow: 0 0 0 1px var(--phosphor-dim);
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* Toggle = physical switch */
+  .switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .switch .slider {
+    position: absolute;
+    inset: 0;
+    background: #0a0907;
+    border-radius: 1px;
+    cursor: pointer;
+    transition: 0.15s;
+    border: 1px solid #0c0a08;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+  }
+
+  .switch .slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 2px;
+    top: 2px;
+    background:
+      linear-gradient(180deg, #4a4030, #2a241c);
+    border-radius: 1px;
+    border: 1px solid #0c0a08;
+    transition: 0.15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  }
+
+  .switch input:checked + .slider {
+    background: #1a1810;
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.8),
+      inset 0 0 8px rgba(196, 163, 90, 0.15);
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(18px);
+    background: linear-gradient(180deg, #c4a35a, #8a7340);
+    box-shadow: 0 0 6px var(--phosphor-glow);
+  }
+
+  .dir-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    max-width: 132px;
+    padding: 4px;
+    background: #0a0907;
+    border: 1px solid #0c0a08;
+    box-shadow: inset 0 2px 6px rgba(0,0,0,0.7);
+  }
+
+  .dir-pad button {
+    padding: 6px 0;
+    font-size: 0.8rem;
+    aspect-ratio: 1;
+    letter-spacing: 0;
+  }
+
+  .dir-pad button.active {
+    background: linear-gradient(180deg, #3a2c14, #1e160a);
+    border-color: #2a1e0c;
+    color: var(--amber-hot);
+    text-shadow: 0 0 6px rgba(240, 192, 64, 0.4);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #16130f;
+    border: 2px solid #0c0a08;
+    color: var(--phosphor);
+    padding: 10px 16px;
+    border-radius: 1px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    z-index: 10000;
+    box-shadow:
+      0 8px 24px rgba(0,0,0,0.7),
+      inset 0 1px 0 rgba(255,220,160,0.05);
+    max-width: 90vw;
+    text-shadow: 0 0 8px var(--phosphor-glow);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 1100px) {
+    .app {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr auto;
+      overflow: auto;
+      height: auto;
+      min-height: 100vh;
+    }
+    body { overflow: auto; }
+    .panel, .panel.right {
+      border: none;
+      border-bottom: 2px solid var(--edge);
+      max-height: none;
+      box-shadow: none;
+    }
+    #mainCanvas {
+      max-width: 100%;
+      max-height: 60vh;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>
+        KM-7 · KINETIC MASK
+        <span>recovered field unit · form-from-motion · s/n 04-A7-XX</span>
+      </h1>
+    </div>
+    <div class="header-actions">
+      <span id="statusBadge" class="badge live">● ARMED</span>
+      <span class="badge">CLASSIFIED · NO SERVICE MARKS</span>
+    </div>
+  </header>
+
+  <!-- LEFT: Noise + Hidden Content -->
+  <aside class="panel">
+    <div class="section" data-section>
+      <div class="section-head">
+        <h2><span class="dot" style="background:var(--rust-hot)"></span> FIELD NOISE</h2>
+        <span class="chev">▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Phosphor mix <span class="val" id="paletteVal">Full RGB</span></label>
+          <select id="palette">
+            <option value="rgb" selected>Full spectrum RGB</option>
+            <option value="vivid">Hot saturate</option>
+            <option value="pastel">Faded wash</option>
+            <option value="neon">Tube neon</option>
+            <option value="limited">8-cell limited</option>
+            <option value="duo">Brass / verdigris</option>
+            <option value="fire">Ember &amp; brass</option>
+            <option value="gray">Ash gray</option>
+            <option value="binary">On / off only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Grain size <span class="val" id="grainVal">1 px</span></label>
+          <input type="range" id="grain" min="1" max="8" step="1" value="1" />
+        </div>
+        <div class="field">
+          <label>Aperture <span class="val" id="sizeVal">480 × 480</span></label>
+          <input type="range" id="canvasSize" min="240" max="720" step="16" value="480" />
+        </div>
+        <div class="field">
+          <label>Entropy seed <span class="val" id="seedVal">random</span></label>
+          <div class="row">
+            <input type="number" id="seed" placeholder="random" />
+            <button type="button" id="btnReseed" class="ghost">RESEED</button>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="btnRegenNoise" class="primary" style="flex:1">SCRAMBLE FIELD</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <div class="section-head">
+        <h2><span class="dot" style="background:var(--olive)"></span> MASK PAYLOAD</h2>
+        <span class="chev">▼</span>
+      </div>
+      <div class="section-body">
+        <div class="help-card">
+          Payload is cut from an <strong>exact scraped patch</strong> of the live noise field — not fresh static. Motion alone discloses form. Do not document.
+        </div>
+        <div class="field">
+          <label>Payload type</label>
+          <div class="chip-group" id="contentTypeChips">
+            <button type="button" class="chip active" data-type="text">Glyph</button>
+            <button type="button" class="chip" data-type="circle">Disc</button>
+            <button type="button" class="chip" data-type="ring">Ring</button>
+            <button type="button" class="chip" data-type="square">Plate</button>
+            <button type="button" class="chip" data-type="star">Star</button>
+            <button type="button" class="chip" data-type="heart">Heart</button>
+            <button type="button" class="chip" data-type="image">Plate img</button>
+          </div>
+        </div>
+        <div class="field" id="textField">
+          <label>Concealed string</label>
+          <textarea id="hiddenText" maxlength="48" spellcheck="false">ARKHĒ</textarea>
+        </div>
+        <div class="field" id="imageField" style="display:none">
+          <label>External plate (mask)</label>
+          <button type="button" class="file-btn" style="width:100%">
+            LOAD PLATE IMAGE
+            <input type="file" id="imageUpload" accept="image/*" />
+          </button>
+          <div id="imageName" style="font-size:0.68rem;color:var(--faint);margin-top:6px;font-family:var(--mono)"></div>
+        </div>
+        <div class="field">
+          <label>Mask scale <span class="val" id="scaleVal">1.0×</span></label>
+          <input type="range" id="shapeScale" min="0.3" max="2.5" step="0.05" value="1" />
+        </div>
+        <div class="field">
+          <label>Cohesion <span class="val" id="cohVal">85%</span></label>
+          <input type="range" id="coherence" min="5" max="100" step="1" value="85" />
+        </div>
+        <div class="field">
+          <label>Edge bleed <span class="val" id="softVal">0.15</span></label>
+          <input type="range" id="softness" min="0" max="1" step="0.01" value="0.15" />
+        </div>
+        <div class="field">
+          <label>Stencil face</label>
+          <select id="fontFamily">
+            <option value="system-ui, sans-serif" selected>Field sans</option>
+            <option value="Georgia, serif">Ledger serif</option>
+            <option value="'Courier New', monospace">Teletype</option>
+            <option value="Impact, sans-serif">Stencil heavy</option>
+            <option value="'Arial Black', sans-serif">Block black</option>
+          </select>
+        </div>
+        <label class="toggle">
+          <span>Heavy weight</span>
+          <span class="switch"><input type="checkbox" id="fontBold" checked /><span class="slider"></span></span>
+        </label>
+        <div class="btn-row">
+          <button type="button" id="btnRecapture" class="accent" style="flex:1">SCRAPE PATCH AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Stage -->
+  <main class="stage-wrap">
+    <div class="stage-toolbar">
+      <div class="left">
+        <button type="button" id="btnPlay" class="primary">HOLD</button>
+        <button type="button" id="btnStep" class="ghost">FRAME +1</button>
+        <button type="button" id="btnResetPos" class="ghost">ZERO POS</button>
+      </div>
+      <div class="right">
+        <span class="stat">HZ <strong id="fpsReadout">60</strong></span>
+        <span class="stat">TICK <strong id="frameReadout">0</strong></span>
+        <span class="stat">XY <strong id="posReadout">0, 0</strong></span>
+      </div>
+    </div>
+
+    <div class="canvas-frame">
+      <div class="canvas-shell">
+        <div class="canvas-inner">
+          <canvas id="mainCanvas" width="480" height="480" aria-label="Kinetic noise CRT aperture"></canvas>
+          <div class="hint-overlay" id="hintOverlay">
+            OPTIC // motion on → form coheres · hold transport → dissolves into field
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="export-bar">
+      <div class="group">
+        <label class="toggle" style="gap:8px">
+          <span style="font-size:0.68rem;color:var(--muted)">STRIP SEC</span>
+          <input type="number" id="exportSeconds" value="3" min="1" max="15" step="0.5"
+            style="width:64px;padding:6px 8px" />
+        </label>
+        <button type="button" id="btnExportWebM" class="primary">DUMP WEBM</button>
+        <button type="button" id="btnExportGIF" class="accent">DUMP GIF</button>
+        <button type="button" id="btnExportPNG" class="ghost">STILL FRAME</button>
+      </div>
+      <div class="group">
+        <label class="toggle">
+          <span style="font-size:0.68rem">Trace outline</span>
+          <span class="switch"><input type="checkbox" id="showMask" /><span class="slider"></span></span>
+        </label>
+        <label class="toggle">
+          <span style="font-size:0.68rem">Expose payload</span>
+          <span class="switch"><input type="checkbox" id="revealMode" /><span class="slider"></span></span>
+        </label>
+      </div>
+      <div class="progress" id="exportProgress"><i></i></div>
+    </div>
+  </main>
+
+  <!-- RIGHT: Motion -->
+  <aside class="panel right">
+    <div class="section" data-section>
+      <div class="section-head">
+        <h2><span class="dot"></span> TRANSPORT</h2>
+        <span class="chev">▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Clock rate <span class="val" id="fpsVal">30</span></label>
+          <input type="range" id="targetFps" min="1" max="60" step="1" value="30" />
+        </div>
+        <div class="field">
+          <label>Drive mult <span class="val" id="speedMultVal">1.0×</span></label>
+          <input type="range" id="speedMult" min="0.1" max="3" step="0.05" value="1" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <div class="section-head">
+        <h2><span class="dot" style="background:var(--olive)"></span> PAYLOAD DRIFT</h2>
+        <span class="chev">▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Velocity <span class="val" id="shapeSpeedVal">2.5</span></label>
+          <input type="range" id="shapeSpeed" min="0" max="12" step="0.1" value="2.5" />
+        </div>
+        <div class="field">
+          <label>Bearing <span class="val" id="shapeDirVal">0°</span></label>
+          <input type="range" id="shapeDir" min="0" max="360" step="1" value="0" />
+        </div>
+        <div class="field">
+          <label>Heading pad</label>
+          <div class="dir-pad" id="dirPad">
+            <button type="button" data-deg="225">↖</button>
+            <button type="button" data-deg="270">↑</button>
+            <button type="button" data-deg="315">↗</button>
+            <button type="button" data-deg="180">←</button>
+            <button type="button" data-deg="still" title="Still">●</button>
+            <button type="button" data-deg="0" data-east="1" class="active">→</button>
+            <button type="button" data-deg="135">↙</button>
+            <button type="button" data-deg="90">↓</button>
+            <button type="button" data-deg="45">↘</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Track mode</label>
+          <select id="pathMode">
+            <option value="linear" selected>Linear (wrap)</option>
+            <option value="bounce">Bank off walls</option>
+            <option value="orbit">Orbit core</option>
+            <option value="lissajous">Figure-8 (lissajous)</option>
+            <option value="still">Locked still</option>
+          </select>
+        </div>
+        <label class="toggle">
+          <span>Rescrape on wrap</span>
+          <span class="switch"><input type="checkbox" id="recaptureOnWrap" /><span class="slider"></span></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <div class="section-head">
+        <h2><span class="dot" style="background:var(--rust-hot)"></span> GROUND STATIC</h2>
+        <span class="chev">▼</span>
+      </div>
+      <div class="section-body">
+        <div class="field">
+          <label>Field behaviour</label>
+          <select id="bgMotion">
+            <option value="reroll" selected>Full scramble / frame</option>
+            <option value="drift">Slow crawl (scroll)</option>
+            <option value="walk">Brownian walk</option>
+            <option value="static">Frozen plate</option>
+            <option value="twinkle">Partial spark</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ground rate <span class="val" id="bgSpeedVal">1.0</span></label>
+          <input type="range" id="bgSpeed" min="0" max="8" step="0.1" value="1" />
+        </div>
+        <div class="field">
+          <label>Crawl bearing <span class="val" id="bgDirVal">180°</span></label>
+          <input type="range" id="bgDir" min="0" max="360" step="1" value="180" />
+        </div>
+        <div class="field">
+          <label>Spark density <span class="val" id="twinkleVal">8%</span></label>
+          <input type="range" id="twinkle" min="1" max="50" step="1" value="8" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section" data-section>
+      <div class="section-head">
+        <h2><span class="dot" style="background:var(--warn)"></span> STOWED PROFILES</h2>
+        <span class="chev">▼</span>
+      </div>
+      <div class="section-body">
+        <div class="btn-row">
+          <button type="button" class="chip" data-preset="classic" style="flex:1">Doctrine A</button>
+          <button type="button" class="chip" data-preset="storm" style="flex:1">Storm cell</button>
+          <button type="button" class="chip" data-preset="ghost" style="flex:1">Ghost type</button>
+          <button type="button" class="chip" data-preset="orbit" style="flex:1">Orbit ring</button>
+        </div>
+        <div class="help-card" style="margin-top:4px">
+          Strongest: <strong>full scramble ground</strong> + moderate payload velocity + high cohesion. Step back from the optic.
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   Kinetic Noise — Form-from-Motion Generator
+   Single-file Canvas engine. Hidden shape = exact noise patch copy.
+============================================================================ */
+(() => {
+  "use strict";
+
+  // ─── PRNG ───────────────────────────────────────────────────────────────
+  function mulberry32(a) {
+    return function () {
+      let t = (a += 0x6d2b79f5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function hashSeed(n) {
+    n = (n ^ 0xdeadbeef) >>> 0;
+    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+    n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);
+    return (n ^ (n >>> 16)) >>> 0;
+  }
+
+  // ─── DOM ────────────────────────────────────────────────────────────────
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("mainCanvas");
+  const ctx = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
+
+  const els = {
+    palette: $("palette"), grain: $("grain"), canvasSize: $("canvasSize"),
+    seed: $("seed"), hiddenText: $("hiddenText"), shapeScale: $("shapeScale"),
+    coherence: $("coherence"), softness: $("softness"), fontFamily: $("fontFamily"),
+    fontBold: $("fontBold"), targetFps: $("targetFps"), speedMult: $("speedMult"),
+    shapeSpeed: $("shapeSpeed"), shapeDir: $("shapeDir"), pathMode: $("pathMode"),
+    bgMotion: $("bgMotion"), bgSpeed: $("bgSpeed"), bgDir: $("bgDir"),
+    twinkle: $("twinkle"), showMask: $("showMask"), revealMode: $("revealMode"),
+    recaptureOnWrap: $("recaptureOnWrap"), exportSeconds: $("exportSeconds"),
+    statusBadge: $("statusBadge"), fpsReadout: $("fpsReadout"),
+    frameReadout: $("frameReadout"), posReadout: $("posReadout"),
+    exportProgress: $("exportProgress"), imageUpload: $("imageUpload"),
+    imageName: $("imageName"), textField: $("textField"), imageField: $("imageField"),
+    hintOverlay: $("hintOverlay"), toast: $("toast"),
+  };
+
+  // ─── State ──────────────────────────────────────────────────────────────
+  const state = {
+    W: 480, H: 480,
+    playing: true,
+    frame: 0,
+    contentType: "text",
+    seed: (Math.random() * 1e9) | 0,
+    rng: null,
+    // noise buffers (RGBA Uint8ClampedArray)
+    noise: null,
+    // shape patch: { w, h, data, mask, ox, oy } — data is RGBA of copied noise
+    shape: null,
+    // position of shape top-left
+    sx: 0, sy: 0,
+    // path helpers
+    orbitAngle: 0,
+    walkVX: 0, walkVY: 0,
+    customImage: null,
+    // timing
+    lastTs: 0,
+    acc: 0,
+    fpsSmooth: 30,
+    fpsCounter: 0,
+    fpsLast: 0,
+    exporting: false,
+  };
+
+  // Offscreen for mask rendering
+  const maskCanvas = document.createElement("canvas");
+  const maskCtx = maskCanvas.getContext("2d", { willReadFrequently: true });
+
+  // ─── Palette generators ─────────────────────────────────────────────────
+  function sampleColor(rng, palette) {
+    let r, g, b;
+    switch (palette) {
+      case "gray": {
+        const v = (rng() * 256) | 0;
+        r = g = b = v;
+        break;
+      }
+      case "binary": {
+        const v = rng() > 0.5 ? 255 : 0;
+        r = g = b = v;
+        break;
+      }
+      case "limited": {
+        const colors = [
+          [255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0],
+          [255, 0, 255], [0, 255, 255], [255, 128, 0], [255, 255, 255],
+        ];
+        const c = colors[(rng() * colors.length) | 0];
+        r = c[0]; g = c[1]; b = c[2];
+        break;
+      }
+      case "duo": {
+        if (rng() > 0.5) {
+          r = 100 + (rng() * 155) | 0;
+          g = 60 + (rng() * 80) | 0;
+          b = 200 + (rng() * 55) | 0;
+        } else {
+          r = 0;
+          g = 180 + (rng() * 75) | 0;
+          b = 180 + (rng() * 75) | 0;
+        }
+        break;
+      }
+      case "fire": {
+        const t = rng();
+        r = 180 + (t * 75) | 0;
+        g = (t * t * 200) | 0;
+        b = (t * t * t * 40) | 0;
+        break;
+      }
+      case "neon": {
+        const hues = [300, 180, 320, 140, 260, 40];
+        const h = hues[(rng() * hues.length) | 0] + (rng() * 20 - 10);
+        const s = 0.85 + rng() * 0.15;
+        const l = 0.45 + rng() * 0.25;
+        [r, g, b] = hslToRgb(h / 360, s, l);
+        break;
+      }
+      case "pastel": {
+        [r, g, b] = hslToRgb(rng(), 0.35 + rng() * 0.25, 0.72 + rng() * 0.18);
+        break;
+      }
+      case "vivid": {
+        [r, g, b] = hslToRgb(rng(), 0.9 + rng() * 0.1, 0.45 + rng() * 0.2);
+        break;
+      }
+      case "rgb":
+      default: {
+        r = (rng() * 256) | 0;
+        g = (rng() * 256) | 0;
+        b = (rng() * 256) | 0;
+        break;
+      }
+    }
+    return [r, g, b];
+  }
+
+  function hslToRgb(h, s, l) {
+    let r, g, b;
+    if (s === 0) {
+      r = g = b = l;
+    } else {
+      const hue2rgb = (p, q, t) => {
+        if (t < 0) t += 1;
+        if (t > 1) t -= 1;
+        if (t < 1 / 6) return p + (q - p) * 6 * t;
+        if (t < 1 / 2) return q;
+        if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+        return p;
+      };
+      const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+      const p = 2 * l - q;
+      r = hue2rgb(p, q, h + 1 / 3);
+      g = hue2rgb(p, q, h);
+      b = hue2rgb(p, q, h - 1 / 3);
+    }
+    return [(r * 255) | 0, (g * 255) | 0, (b * 255) | 0];
+  }
+
+  // ─── Noise generation ───────────────────────────────────────────────────
+  function fillNoise(buf, W, H, grain, palette, rng) {
+    const g = Math.max(1, grain | 0);
+    for (let y = 0; y < H; y += g) {
+      for (let x = 0; x < W; x += g) {
+        const [r, gch, b] = sampleColor(rng, palette);
+        const yMax = Math.min(y + g, H);
+        const xMax = Math.min(x + g, W);
+        for (let yy = y; yy < yMax; yy++) {
+          let i = (yy * W + x) * 4;
+          for (let xx = x; xx < xMax; xx++) {
+            buf[i] = r;
+            buf[i + 1] = gch;
+            buf[i + 2] = b;
+            buf[i + 3] = 255;
+            i += 4;
+          }
+        }
+      }
+    }
+  }
+
+  function regenerateNoise(keepShape = false) {
+    const seedVal = els.seed.value;
+    if (seedVal !== "" && seedVal != null) {
+      state.seed = (Number(seedVal) || 0) >>> 0;
+    }
+    state.rng = mulberry32(hashSeed(state.seed));
+    $("seedVal").textContent = String(state.seed);
+    const W = state.W, H = state.H;
+    state.noise = new Uint8ClampedArray(W * H * 4);
+    fillNoise(
+      state.noise, W, H,
+      +els.grain.value,
+      els.palette.value,
+      state.rng
+    );
+    if (!keepShape) captureShapePatch();
+    toast("FIELD SCRAMBLED · SEED " + state.seed);
+  }
+
+  // ─── Mask rendering ─────────────────────────────────────────────────────
+  function renderMask() {
+    const W = state.W, H = state.H;
+    maskCanvas.width = W;
+    maskCanvas.height = H;
+    maskCtx.clearRect(0, 0, W, H);
+    maskCtx.fillStyle = "#000";
+    maskCtx.fillRect(0, 0, W, H);
+    maskCtx.fillStyle = "#fff";
+    maskCtx.strokeStyle = "#fff";
+
+    const scale = +els.shapeScale.value;
+    const cx = W / 2, cy = H / 2;
+    const type = state.contentType;
+
+    if (type === "text") {
+      const text = (els.hiddenText.value || " ").trim() || " ";
+      const bold = els.fontBold.checked ? "700 " : "400 ";
+      let fontSize = Math.floor(Math.min(W, H) * 0.28 * scale);
+      maskCtx.textAlign = "center";
+      maskCtx.textBaseline = "middle";
+      maskCtx.font = bold + fontSize + "px " + els.fontFamily.value;
+      // Fit text width
+      let metrics = maskCtx.measureText(text);
+      if (metrics.width > W * 0.88) {
+        fontSize = Math.floor(fontSize * (W * 0.88) / metrics.width);
+        maskCtx.font = bold + fontSize + "px " + els.fontFamily.value;
+      }
+      maskCtx.fillText(text, cx, cy);
+    } else if (type === "circle") {
+      const r = Math.min(W, H) * 0.22 * scale;
+      maskCtx.beginPath();
+      maskCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      maskCtx.fill();
+    } else if (type === "ring") {
+      const r = Math.min(W, H) * 0.24 * scale;
+      maskCtx.lineWidth = Math.max(6, r * 0.28);
+      maskCtx.beginPath();
+      maskCtx.arc(cx, cy, r, 0, Math.PI * 2);
+      maskCtx.stroke();
+    } else if (type === "square") {
+      const s = Math.min(W, H) * 0.36 * scale;
+      maskCtx.fillRect(cx - s / 2, cy - s / 2, s, s);
+    } else if (type === "star") {
+      drawStar(maskCtx, cx, cy, 5, Math.min(W, H) * 0.24 * scale, Math.min(W, H) * 0.1 * scale);
+      maskCtx.fill();
+    } else if (type === "heart") {
+      drawHeart(maskCtx, cx, cy, Math.min(W, H) * 0.22 * scale);
+      maskCtx.fill();
+    } else if (type === "image" && state.customImage) {
+      const img = state.customImage;
+      const maxDim = Math.min(W, H) * 0.7 * scale;
+      let iw = img.width, ih = img.height;
+      const ratio = Math.min(maxDim / iw, maxDim / ih);
+      iw *= ratio; ih *= ratio;
+      maskCtx.drawImage(img, cx - iw / 2, cy - ih / 2, iw, ih);
+      // Luminance to mask: re-threshold
+      const id = maskCtx.getImageData(0, 0, W, H);
+      const d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        const a = d[i + 3];
+        const v = (lum * a) / 255 > 40 ? 255 : 0;
+        d[i] = d[i + 1] = d[i + 2] = v;
+        d[i + 3] = 255;
+      }
+      maskCtx.putImageData(id, 0, 0);
+    }
+
+    return maskCtx.getImageData(0, 0, W, H);
+  }
+
+  function drawStar(c, cx, cy, points, outer, inner) {
+    c.beginPath();
+    for (let i = 0; i < points * 2; i++) {
+      const r = i % 2 === 0 ? outer : inner;
+      const a = (i * Math.PI) / points - Math.PI / 2;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (i === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.closePath();
+  }
+
+  function drawHeart(c, cx, cy, size) {
+    c.beginPath();
+    const s = size;
+    c.moveTo(cx, cy + s * 0.35);
+    c.bezierCurveTo(cx, cy + s * 0.1, cx - s * 0.5, cy - s * 0.3, cx - s * 0.5, cy - s * 0.05);
+    c.bezierCurveTo(cx - s * 0.5, cy - s * 0.4, cx - s * 0.15, cy - s * 0.55, cx, cy - s * 0.25);
+    c.bezierCurveTo(cx + s * 0.15, cy - s * 0.55, cx + s * 0.5, cy - s * 0.4, cx + s * 0.5, cy - s * 0.05);
+    c.bezierCurveTo(cx + s * 0.5, cy - s * 0.3, cx, cy + s * 0.1, cx, cy + s * 0.35);
+    c.closePath();
+  }
+
+  // ─── Capture shape as exact noise patch ─────────────────────────────────
+  function captureShapePatch() {
+    if (!state.noise) return;
+    const W = state.W, H = state.H;
+    const maskData = renderMask();
+    const m = maskData.data;
+    const noise = state.noise;
+    const coherence = +els.coherence.value / 100;
+    const softness = +els.softness.value;
+
+    // Bounding box of mask
+    let minX = W, minY = H, maxX = -1, maxY = -1;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 4;
+        if (m[i] > 20) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) {
+      // empty mask
+      state.shape = { w: 1, h: 1, data: new Uint8ClampedArray(4), alpha: new Float32Array(1), ox: 0, oy: 0 };
+      return;
+    }
+
+    // Pad slightly
+    minX = Math.max(0, minX - 2);
+    minY = Math.max(0, minY - 2);
+    maxX = Math.min(W - 1, maxX + 2);
+    maxY = Math.min(H - 1, maxY + 2);
+
+    const sw = maxX - minX + 1;
+    const sh = maxY - minY + 1;
+    const data = new Uint8ClampedArray(sw * sh * 4);
+    const alpha = new Float32Array(sw * sh);
+
+    // Source origin: capture from noise at center-aligned position
+    // (we copy the noise pixels under the mask's current bbox)
+    for (let y = 0; y < sh; y++) {
+      for (let x = 0; x < sw; x++) {
+        const gx = minX + x;
+        const gy = minY + y;
+        const mi = (gy * W + gx) * 4;
+        const maskV = m[mi] / 255; // 0..1
+        let a = maskV;
+
+        // Softness: feather edge via distance-ish using mask intensity as proxy
+        if (softness > 0 && maskV > 0 && maskV < 1) {
+          a = Math.pow(maskV, 1 + softness * 2);
+        }
+
+        // Coherence: stochastic dropout — lower coherence = more porous shape
+        // High coherence keeps more solid. Use stable hash so patch is consistent.
+        if (coherence < 1 && a > 0) {
+          const h = ((gx * 73856093) ^ (gy * 19349663) ^ state.seed) >>> 0;
+          const u = (h % 10000) / 10000;
+          // Keep pixel if u < coherence (scaled by mask strength)
+          if (u > coherence) a = 0;
+          else if (coherence < 0.95) {
+            // slight edge porosity
+            a *= 0.7 + 0.3 * coherence;
+          }
+        }
+
+        const di = (y * sw + x) * 4;
+        const ni = (gy * W + gx) * 4;
+        // EXACT copy of noise texture pixels
+        data[di] = noise[ni];
+        data[di + 1] = noise[ni + 1];
+        data[di + 2] = noise[ni + 2];
+        data[di + 3] = 255;
+        alpha[y * sw + x] = a;
+      }
+    }
+
+    state.shape = { w: sw, h: sh, data, alpha, ox: minX, oy: minY };
+
+    // Center shape on canvas initially if first capture at origin-ish
+    if (state.frame === 0 || (Math.abs(state.sx) < 1 && Math.abs(state.sy) < 1)) {
+      state.sx = minX;
+      state.sy = minY;
+    }
+  }
+
+  // ─── Background motion ──────────────────────────────────────────────────
+  function updateBackground() {
+    const mode = els.bgMotion.value;
+    const W = state.W, H = state.H;
+    const speed = +els.bgSpeed.value * +els.speedMult.value;
+    const palette = els.palette.value;
+    const grain = +els.grain.value;
+
+    if (mode === "static") return;
+
+    if (mode === "reroll") {
+      // Full re-randomize — classic kinetic camouflage
+      state.rng = mulberry32(hashSeed(state.seed + state.frame * 9973));
+      fillNoise(state.noise, W, H, grain, palette, state.rng);
+      return;
+    }
+
+    if (mode === "twinkle") {
+      const pct = +els.twinkle.value / 100;
+      const n = (W * H * pct) | 0;
+      const rng = mulberry32(hashSeed(state.seed + state.frame * 1337));
+      for (let k = 0; k < n; k++) {
+        const x = (rng() * W) | 0;
+        const y = (rng() * H) | 0;
+        // grain block
+        const g = Math.max(1, grain);
+        const [r, gc, b] = sampleColor(rng, palette);
+        const x0 = x - (x % g), y0 = y - (y % g);
+        for (let yy = y0; yy < Math.min(y0 + g, H); yy++) {
+          for (let xx = x0; xx < Math.min(x0 + g, W); xx++) {
+            const i = (yy * W + xx) * 4;
+            state.noise[i] = r;
+            state.noise[i + 1] = gc;
+            state.noise[i + 2] = b;
+          }
+        }
+      }
+      return;
+    }
+
+    if (mode === "drift") {
+      const ang = (+els.bgDir.value * Math.PI) / 180;
+      let dx = Math.round(Math.cos(ang) * speed);
+      let dy = Math.round(Math.sin(ang) * speed);
+      if (dx === 0 && dy === 0 && speed > 0) {
+        dx = Math.cos(ang) >= 0 ? 1 : -1;
+      }
+      scrollNoise(dx, dy, palette, grain);
+      return;
+    }
+
+    if (mode === "walk") {
+      // random walk velocity with damping
+      const rng = mulberry32(hashSeed(state.seed + state.frame * 4243));
+      state.walkVX += (rng() - 0.5) * 0.8 * speed;
+      state.walkVY += (rng() - 0.5) * 0.8 * speed;
+      state.walkVX *= 0.92;
+      state.walkVY *= 0.92;
+      const dx = Math.round(state.walkVX);
+      const dy = Math.round(state.walkVY);
+      if (dx !== 0 || dy !== 0) scrollNoise(dx, dy, palette, grain);
+    }
+  }
+
+  function scrollNoise(dx, dy, palette, grain) {
+    const W = state.W, H = state.H;
+    const src = state.noise;
+    const dst = new Uint8ClampedArray(src.length);
+    // Wrap scroll
+    for (let y = 0; y < H; y++) {
+      const sy = ((y - dy) % H + H) % H;
+      for (let x = 0; x < W; x++) {
+        const sx = ((x - dx) % W + W) % W;
+        const di = (y * W + x) * 4;
+        const si = (sy * W + sx) * 4;
+        dst[di] = src[si];
+        dst[di + 1] = src[si + 1];
+        dst[di + 2] = src[si + 2];
+        dst[di + 3] = 255;
+      }
+    }
+    // Optionally reseed the "new" strip for true drift-in of fresh noise
+    // (the wrap already moves existing noise; for pure wrap that's fine)
+    state.noise = dst;
+  }
+
+  // ─── Shape motion ───────────────────────────────────────────────────────
+  function updateShapePosition() {
+    const mode = els.pathMode.value;
+    const speed = +els.shapeSpeed.value * +els.speedMult.value;
+    const ang = (+els.shapeDir.value * Math.PI) / 180;
+    const W = state.W, H = state.H;
+    const sw = state.shape ? state.shape.w : 0;
+    const sh = state.shape ? state.shape.h : 0;
+
+    if (mode === "still") return;
+
+    if (mode === "orbit") {
+      state.orbitAngle += (speed * 0.04);
+      const rx = W * 0.18;
+      const ry = H * 0.18;
+      const cx = (W - sw) / 2;
+      const cy = (H - sh) / 2;
+      state.sx = cx + Math.cos(state.orbitAngle) * rx;
+      state.sy = cy + Math.sin(state.orbitAngle) * ry;
+      return;
+    }
+
+    if (mode === "lissajous") {
+      state.orbitAngle += speed * 0.03;
+      const t = state.orbitAngle;
+      const cx = (W - sw) / 2;
+      const cy = (H - sh) / 2;
+      state.sx = cx + Math.sin(t * 3) * W * 0.22;
+      state.sy = cy + Math.sin(t * 2) * H * 0.22;
+      return;
+    }
+
+    let dx = Math.cos(ang) * speed;
+    let dy = Math.sin(ang) * speed;
+    state.sx += dx;
+    state.sy += dy;
+
+    if (mode === "bounce") {
+      if (state.sx < 0) { state.sx = 0; els.shapeDir.value = String((180 - +els.shapeDir.value + 360) % 360); syncDirUI(); }
+      if (state.sy < 0) { state.sy = 0; els.shapeDir.value = String((360 - +els.shapeDir.value) % 360); syncDirUI(); }
+      if (state.sx > W - sw) { state.sx = W - sw; els.shapeDir.value = String((180 - +els.shapeDir.value + 360) % 360); syncDirUI(); }
+      if (state.sy > H - sh) { state.sy = H - sh; els.shapeDir.value = String((360 - +els.shapeDir.value) % 360); syncDirUI(); }
+      $("shapeDirVal").textContent = els.shapeDir.value + "°";
+    } else {
+      // linear wrap
+      let wrapped = false;
+      if (state.sx > W) { state.sx = -sw; wrapped = true; }
+      if (state.sx < -sw) { state.sx = W; wrapped = true; }
+      if (state.sy > H) { state.sy = -sh; wrapped = true; }
+      if (state.sy < -sh) { state.sy = H; wrapped = true; }
+      if (wrapped && els.recaptureOnWrap.checked) {
+        captureShapePatch();
+      }
+    }
+  }
+
+  function syncDirUI() {
+    if (els.pathMode.value === "still") return;
+    const deg = ((+els.shapeDir.value % 360) + 360) % 360;
+    const buttons = document.querySelectorAll("#dirPad button");
+    buttons.forEach((b) => b.classList.remove("active"));
+    let best = null, bestDiff = 999;
+    buttons.forEach((b) => {
+      if (b.dataset.deg === "still") return;
+      const d = +b.dataset.deg;
+      let diff = Math.abs(d - deg);
+      if (diff > 180) diff = 360 - diff;
+      if (diff < bestDiff) { bestDiff = diff; best = b; }
+    });
+    if (best && bestDiff <= 22.5) best.classList.add("active");
+  }
+
+  // ─── Composite frame ────────────────────────────────────────────────────
+  function renderFrame() {
+    const W = state.W, H = state.H;
+    if (!state.noise) return;
+
+    const img = ctx.createImageData(W, H);
+    const out = img.data;
+    out.set(state.noise);
+
+    const shape = state.shape;
+    const reveal = els.revealMode.checked;
+
+    if (shape && shape.data) {
+      const sx = state.sx | 0;
+      const sy = state.sy | 0;
+      const sw = shape.w, sh = shape.h;
+      const sd = shape.data;
+      const sa = shape.alpha;
+
+      for (let y = 0; y < sh; y++) {
+        const dy = sy + y;
+        if (dy < 0 || dy >= H) continue;
+        for (let x = 0; x < sw; x++) {
+          const a = sa[y * sw + x];
+          if (a <= 0.001) continue;
+          const dx = sx + x;
+          if (dx < 0 || dx >= W) continue;
+          const oi = (dy * W + dx) * 4;
+          const si = (y * sw + x) * 4;
+
+          if (reveal) {
+            // Tint reveal: blend toward magenta to prove the patch
+            out[oi] = (sd[si] * 0.5 + 255 * 0.5) | 0;
+            out[oi + 1] = (sd[si + 1] * 0.3) | 0;
+            out[oi + 2] = (sd[si + 2] * 0.5 + 200 * 0.5) | 0;
+          } else {
+            // Exact noise patch stamp — form only visible via motion
+            if (a >= 0.99) {
+              out[oi] = sd[si];
+              out[oi + 1] = sd[si + 1];
+              out[oi + 2] = sd[si + 2];
+            } else {
+              // soft edge blend
+              const inv = 1 - a;
+              out[oi] = (sd[si] * a + out[oi] * inv) | 0;
+              out[oi + 1] = (sd[si + 1] * a + out[oi + 1] * inv) | 0;
+              out[oi + 2] = (sd[si + 2] * a + out[oi + 2] * inv) | 0;
+            }
+          }
+        }
+      }
+    }
+
+    ctx.putImageData(img, 0, 0);
+
+    if (els.showMask.checked && shape) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(0, 229, 192, 0.65)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect((state.sx | 0) + 0.5, (state.sy | 0) + 0.5, shape.w, shape.h);
+      ctx.restore();
+    }
+  }
+
+  function tick(force) {
+    if (!state.exporting) {
+      updateBackground();
+      updateShapePosition();
+    } else if (force) {
+      updateBackground();
+      updateShapePosition();
+    }
+    state.frame++;
+    renderFrame();
+    els.frameReadout.textContent = String(state.frame);
+    els.posReadout.textContent = `${(state.sx | 0)}, ${(state.sy | 0)}`;
+  }
+
+  // ─── Animation loop ─────────────────────────────────────────────────────
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = ts - state.lastTs;
+    state.lastTs = ts;
+
+    // FPS counter
+    state.fpsCounter++;
+    if (ts - state.fpsLast >= 500) {
+      state.fpsSmooth = (state.fpsCounter * 1000) / (ts - state.fpsLast);
+      state.fpsCounter = 0;
+      state.fpsLast = ts;
+      els.fpsReadout.textContent = state.fpsSmooth.toFixed(0);
+    }
+
+    if (!state.playing || state.exporting) return;
+
+    const targetFps = +els.targetFps.value;
+    const interval = 1000 / targetFps;
+    state.acc += dt;
+    while (state.acc >= interval) {
+      state.acc -= interval;
+      tick(true);
+      // prevent spiral of death
+      if (state.acc > interval * 3) state.acc = 0;
+    }
+  }
+
+  // ─── Canvas resize ──────────────────────────────────────────────────────
+  function resizeCanvas(size) {
+    size = Math.max(160, Math.min(900, size | 0));
+    state.W = size;
+    state.H = size;
+    canvas.width = size;
+    canvas.height = size;
+    $("sizeVal").textContent = size + " × " + size;
+    regenerateNoise(false);
+    state.sx = state.shape ? state.shape.ox : size * 0.25;
+    state.sy = state.shape ? state.shape.oy : size * 0.35;
+  }
+
+  // ─── Export: WebM / MP4 via MediaRecorder ────────────────────────────────
+  async function exportVideo() {
+    if (state.exporting) return;
+    state.exporting = true;
+    setProgress(0, true);
+    const seconds = Math.max(1, Math.min(15, +els.exportSeconds.value || 3));
+    const fps = Math.min(30, +els.targetFps.value || 30);
+    const totalFrames = Math.round(seconds * fps);
+
+    const stream = canvas.captureStream(fps);
+    const mimeCandidates = [
+      "video/webm;codecs=vp9",
+      "video/webm;codecs=vp8",
+      "video/webm",
+      "video/mp4",
+    ];
+    let mime = "";
+    for (const m of mimeCandidates) {
+      if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(m)) {
+        mime = m;
+        break;
+      }
+    }
+    if (!mime) {
+      toast("VIDEO DUMP FAILED — USE GIF");
+      state.exporting = false;
+      setProgress(0, false);
+      return;
+    }
+
+    const chunks = [];
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000 });
+    rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+
+    const done = new Promise((resolve) => { rec.onstop = resolve; });
+    rec.start(100); // timeslice → reliable chunks
+
+    const wasPlaying = state.playing;
+    state.playing = true;
+    const interval = 1000 / fps;
+    for (let i = 0; i < totalFrames; i++) {
+      tick(true);
+      setProgress(((i + 1) / totalFrames) * 100, true);
+      await sleep(interval);
+    }
+
+    rec.stop();
+    stream.getTracks().forEach((t) => t.stop());
+    await done;
+
+    const ext = mime.includes("mp4") ? "mp4" : "webm";
+    const blob = new Blob(chunks, { type: mime });
+    downloadBlob(blob, `kinetic-noise-${Date.now()}.${ext}`);
+    toast(`STRIP DUMPED · ${seconds}s ${ext.toUpperCase()} · ${totalFrames} FR`);
+    state.playing = wasPlaying;
+    state.exporting = false;
+    setProgress(0, false);
+    updatePlayUI();
+  }
+
+  // ─── Export: GIF (pure JS encoder) ──────────────────────────────────────
+  async function exportGIF() {
+    if (state.exporting) return;
+    state.exporting = true;
+    setProgress(0, true);
+
+    const seconds = Math.max(1, Math.min(10, +els.exportSeconds.value || 3));
+    const fps = Math.min(20, +els.targetFps.value || 15); // GIF: keep lighter
+    const totalFrames = Math.round(seconds * fps);
+    const delay = Math.round(100 / fps); // centiseconds
+    const W = state.W, H = state.H;
+
+    // Cap size for GIF practicality
+    let scale = 1;
+    if (W > 400) scale = 400 / W;
+    const gW = Math.round(W * scale);
+    const gH = Math.round(H * scale);
+
+    const frames = [];
+    const off = document.createElement("canvas");
+    off.width = gW; off.height = gH;
+    const octx = off.getContext("2d");
+
+    const wasPlaying = state.playing;
+    for (let i = 0; i < totalFrames; i++) {
+      tick(true);
+      octx.imageSmoothingEnabled = false;
+      octx.drawImage(canvas, 0, 0, gW, gH);
+      const id = octx.getImageData(0, 0, gW, gH);
+      frames.push(quantizeFrame(id.data, gW, gH));
+      setProgress(((i + 1) / totalFrames) * 90, true);
+      await sleep(0); // yield UI
+    }
+
+    const gif = encodeGIF(frames, gW, gH, delay);
+    setProgress(100, true);
+    downloadBlob(new Blob([gif], { type: "image/gif" }), `kinetic-noise-${Date.now()}.gif`);
+    toast(`GIF DUMP · ${totalFrames} FR · ${gW}×${gH}`);
+    state.playing = wasPlaying;
+    state.exporting = false;
+    setProgress(0, false);
+    updatePlayUI();
+  }
+
+  // Median-cut-ish 256 color quant + NeuQuant-lite (simple popular palette)
+  function quantizeFrame(rgba, w, h) {
+    // Sample palette from frame
+    const palette = buildPalette(rgba, w * h, 256);
+    const index = new Uint8Array(w * h);
+    for (let i = 0, p = 0; i < w * h; i++, p += 4) {
+      index[i] = nearestColor(palette, rgba[p], rgba[p + 1], rgba[p + 2]);
+    }
+    return { palette, index };
+  }
+
+  function buildPalette(rgba, n, maxColors) {
+    // Collect unique-ish via bucket grid
+    const buckets = new Map();
+    const step = Math.max(1, (n / 4000) | 0);
+    for (let i = 0; i < n; i += step) {
+      const p = i * 4;
+      const r = rgba[p] >> 3, g = rgba[p + 1] >> 3, b = rgba[p + 2] >> 3;
+      const key = (r << 10) | (g << 5) | b;
+      if (!buckets.has(key)) buckets.set(key, [rgba[p], rgba[p + 1], rgba[p + 2], 1]);
+      else buckets.get(key)[3]++;
+    }
+    let cols = [...buckets.values()].sort((a, b) => b[3] - a[3]);
+    if (cols.length > maxColors) cols = cols.slice(0, maxColors);
+    while (cols.length < maxColors) cols.push([0, 0, 0, 0]);
+    const pal = new Uint8Array(maxColors * 3);
+    for (let i = 0; i < maxColors; i++) {
+      pal[i * 3] = cols[i][0];
+      pal[i * 3 + 1] = cols[i][1];
+      pal[i * 3 + 2] = cols[i][2];
+    }
+    return pal;
+  }
+
+  function nearestColor(pal, r, g, b) {
+    let best = 0, bestD = 1e15;
+    const n = pal.length / 3;
+    for (let i = 0; i < n; i++) {
+      const dr = pal[i * 3] - r;
+      const dg = pal[i * 3 + 1] - g;
+      const db = pal[i * 3 + 2] - b;
+      const d = dr * dr + dg * dg + db * db;
+      if (d < bestD) { bestD = d; best = i; if (d === 0) break; }
+    }
+    return best;
+  }
+
+  // Minimal GIF89a encoder (no LZW dictionary explosion — uses standard LZW)
+  function encodeGIF(frames, w, h, delayCs) {
+    const parts = [];
+    const push = (arr) => parts.push(arr instanceof Uint8Array ? arr : new Uint8Array(arr));
+
+    // Header
+    push(strBytes("GIF89a"));
+    // LSD
+    const lsd = new Uint8Array(7);
+    lsd[0] = w & 255; lsd[1] = (w >> 8) & 255;
+    lsd[2] = h & 255; lsd[3] = (h >> 8) & 255;
+    lsd[4] = 0x70; // no gct yet size placeholder — use per-frame local
+    lsd[5] = 0; lsd[6] = 0;
+    // Actually set GCT flag off: 0x00 for packed when no GCT
+    lsd[4] = 0x00;
+    push(lsd);
+
+    // Netscape loop
+    push([0x21, 0xff, 0x0b]);
+    push(strBytes("NETSCAPE2.0"));
+    push([0x03, 0x01, 0x00, 0x00, 0x00]);
+
+    for (const fr of frames) {
+      // GCE
+      const gce = new Uint8Array(8);
+      gce[0] = 0x21; gce[1] = 0xf9; gce[2] = 0x04;
+      gce[3] = 0x00; // disposal 0
+      gce[4] = delayCs & 255; gce[5] = (delayCs >> 8) & 255;
+      gce[6] = 0; gce[7] = 0;
+      push(gce);
+
+      // Image descriptor + local color table
+      const id = new Uint8Array(10);
+      id[0] = 0x2c;
+      id[1] = 0; id[2] = 0; id[3] = 0; id[4] = 0;
+      id[5] = w & 255; id[6] = (w >> 8) & 255;
+      id[7] = h & 255; id[8] = (h >> 8) & 255;
+      id[9] = 0x87; // LCT 256 colors
+      push(id);
+      push(fr.palette);
+
+      // LZW min code size
+      push([8]);
+      const compressed = lzwEncode(fr.index, 8);
+      // sub-blocks
+      let offset = 0;
+      while (offset < compressed.length) {
+        const size = Math.min(255, compressed.length - offset);
+        push([size]);
+        push(compressed.subarray(offset, offset + size));
+        offset += size;
+      }
+      push([0]);
+    }
+
+    push([0x3b]); // trailer
+    // concat
+    let total = 0;
+    for (const p of parts) total += p.length;
+    const out = new Uint8Array(total);
+    let o = 0;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    return out;
+  }
+
+  function strBytes(s) {
+    const a = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+
+  function lzwEncode(indexStream, minCodeSize) {
+    const clearCode = 1 << minCodeSize;
+    const eoiCode = clearCode + 1;
+    let codeSize = minCodeSize + 1;
+    let nextCode = eoiCode + 1;
+    const maxCode = 4095;
+
+    const bitBuf = [];
+    let cur = 0, curBits = 0;
+    function writeBits(code, size) {
+      cur |= code << curBits;
+      curBits += size;
+      while (curBits >= 8) {
+        bitBuf.push(cur & 255);
+        cur >>= 8;
+        curBits -= 8;
+      }
+    }
+
+    let dict = new Map();
+    function resetDict() {
+      dict = new Map();
+      nextCode = eoiCode + 1;
+      codeSize = minCodeSize + 1;
+    }
+
+    // String-key LZW (GIF)
+    resetDict();
+    writeBits(clearCode, codeSize);
+
+    let w = String.fromCharCode(indexStream[0]);
+    for (let i = 1; i < indexStream.length; i++) {
+      const c = String.fromCharCode(indexStream[i]);
+      const wc = w + c;
+      if (dict.has(wc)) {
+        w = wc;
+      } else {
+        const code = w.length === 1 ? w.charCodeAt(0) : dict.get(w);
+        writeBits(code, codeSize);
+        if (nextCode <= maxCode) {
+          dict.set(wc, nextCode++);
+          if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+        } else {
+          writeBits(clearCode, codeSize);
+          resetDict();
+        }
+        w = c;
+      }
+    }
+    const last = w.length === 1 ? w.charCodeAt(0) : dict.get(w);
+    writeBits(last, codeSize);
+    writeBits(eoiCode, codeSize);
+    if (curBits > 0) bitBuf.push(cur & 255);
+    return new Uint8Array(bitBuf);
+  }
+
+  function exportPNG() {
+    renderFrame();
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      downloadBlob(blob, `kinetic-noise-frame-${state.frame}.png`);
+      toast("STILL FRAME ARCHIVED");
+    }, "image/png");
+  }
+
+  function downloadBlob(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  function sleep(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  function setProgress(pct, show) {
+    const bar = els.exportProgress;
+    if (show) bar.classList.add("show");
+    else bar.classList.remove("show");
+    bar.querySelector("i").style.width = pct + "%";
+  }
+
+  function toast(msg) {
+    const t = els.toast;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function updatePlayUI() {
+    const btn = $("btnPlay");
+    if (state.playing) {
+      btn.textContent = "HOLD";
+      els.statusBadge.textContent = "● ARMED";
+      els.statusBadge.className = "badge live";
+    } else {
+      btn.textContent = "RUN";
+      els.statusBadge.textContent = "❚❚ HELD";
+      els.statusBadge.className = "badge paused";
+    }
+  }
+
+  // ─── Presets ────────────────────────────────────────────────────────────
+  function applyPreset(name) {
+    const set = (id, v) => {
+      const el = $(id);
+      if (!el) return;
+      if (el.type === "checkbox") el.checked = !!v;
+      else el.value = v;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    switch (name) {
+      case "classic":
+        set("palette", "rgb");
+        set("bgMotion", "reroll");
+        set("shapeSpeed", 2.5);
+        set("shapeDir", 0);
+        set("pathMode", "linear");
+        set("coherence", 90);
+        set("softness", 0.05);
+        set("targetFps", 30);
+        set("bgSpeed", 1);
+        els.hiddenText.value = "ARKHĒ";
+        state.contentType = "text";
+        syncContentTypeUI();
+        break;
+      case "storm":
+        set("palette", "neon");
+        set("bgMotion", "walk");
+        set("bgSpeed", 2.5);
+        set("shapeSpeed", 4);
+        set("shapeDir", 35);
+        set("pathMode", "bounce");
+        set("coherence", 70);
+        set("grain", 2);
+        break;
+      case "ghost":
+        set("palette", "gray");
+        set("bgMotion", "twinkle");
+        set("twinkle", 12);
+        set("shapeSpeed", 1.2);
+        set("coherence", 45);
+        set("softness", 0.4);
+        set("pathMode", "lissajous");
+        els.hiddenText.value = "GHOST";
+        state.contentType = "text";
+        syncContentTypeUI();
+        break;
+      case "orbit":
+        set("palette", "duo");
+        set("bgMotion", "reroll");
+        set("pathMode", "orbit");
+        set("shapeSpeed", 3);
+        set("coherence", 95);
+        state.contentType = "ring";
+        syncContentTypeUI();
+        break;
+    }
+    regenerateNoise(false);
+    captureShapePatch();
+    toast("PROFILE LOADED · " + name.toUpperCase());
+  }
+
+  function syncContentTypeUI() {
+    document.querySelectorAll("#contentTypeChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.type === state.contentType);
+    });
+    els.textField.style.display = state.contentType === "text" ? "" : "none";
+    els.imageField.style.display = state.contentType === "image" ? "" : "none";
+  }
+
+  // ─── UI wiring ──────────────────────────────────────────────────────────
+  function wireUI() {
+    // Collapsible sections
+    document.querySelectorAll(".section-head").forEach((head) => {
+      head.addEventListener("click", () => head.parentElement.classList.toggle("collapsed"));
+    });
+
+    // Value readouts
+    const bindRange = (id, valId, fmt) => {
+      const el = $(id), out = $(valId);
+      const upd = () => { out.textContent = fmt(el.value); };
+      el.addEventListener("input", upd);
+      upd();
+    };
+    bindRange("grain", "grainVal", (v) => v + " px");
+    bindRange("shapeScale", "scaleVal", (v) => (+v).toFixed(2) + "×");
+    bindRange("coherence", "cohVal", (v) => v + "%");
+    bindRange("softness", "softVal", (v) => (+v).toFixed(2));
+    bindRange("targetFps", "fpsVal", (v) => v);
+    bindRange("speedMult", "speedMultVal", (v) => (+v).toFixed(2) + "×");
+    bindRange("shapeSpeed", "shapeSpeedVal", (v) => (+v).toFixed(1));
+    bindRange("shapeDir", "shapeDirVal", (v) => v + "°");
+    bindRange("bgSpeed", "bgSpeedVal", (v) => (+v).toFixed(1));
+    bindRange("bgDir", "bgDirVal", (v) => v + "°");
+    bindRange("twinkle", "twinkleVal", (v) => v + "%");
+
+    els.palette.addEventListener("change", () => {
+      $("paletteVal").textContent = els.palette.selectedOptions[0].text;
+      regenerateNoise(false);
+    });
+    $("paletteVal").textContent = els.palette.selectedOptions[0].text;
+
+    els.grain.addEventListener("change", () => regenerateNoise(false));
+    els.canvasSize.addEventListener("change", () => resizeCanvas(+els.canvasSize.value));
+    els.canvasSize.addEventListener("input", () => {
+      $("sizeVal").textContent = els.canvasSize.value + " × " + els.canvasSize.value;
+    });
+
+    $("btnReseed").addEventListener("click", () => {
+      state.seed = (Math.random() * 1e9) | 0;
+      els.seed.value = state.seed;
+      regenerateNoise(false);
+    });
+    $("btnRegenNoise").addEventListener("click", () => regenerateNoise(false));
+    $("btnRecapture").addEventListener("click", () => {
+      captureShapePatch();
+      toast("PATCH SCRAPED FROM LIVE FIELD");
+    });
+
+    // Content type chips
+    document.querySelectorAll("#contentTypeChips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.contentType = chip.dataset.type;
+        syncContentTypeUI();
+        captureShapePatch();
+      });
+    });
+
+    ["hiddenText", "shapeScale", "coherence", "softness", "fontFamily"].forEach((id) => {
+      $(id).addEventListener("input", () => captureShapePatch());
+    });
+    els.fontBold.addEventListener("change", () => captureShapePatch());
+
+    els.imageUpload.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        state.customImage = img;
+        els.imageName.textContent = file.name + ` · ${img.width}×${img.height}`;
+        state.contentType = "image";
+        syncContentTypeUI();
+        captureShapePatch();
+        URL.revokeObjectURL(url);
+        toast("PLATE LOADED");
+      };
+      img.src = url;
+    });
+
+    // Direction pad
+    document.querySelectorAll("#dirPad button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.deg === "still") {
+          els.pathMode.value = "still";
+          document.querySelectorAll("#dirPad button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          return;
+        }
+        if (els.pathMode.value === "still") els.pathMode.value = "linear";
+        els.shapeDir.value = btn.dataset.deg;
+        $("shapeDirVal").textContent = els.shapeDir.value + "°";
+        syncDirUI();
+      });
+    });
+    els.shapeDir.addEventListener("input", syncDirUI);
+
+    // Playback — on resume with re-roll bg, recapture so form starts camouflaged
+    $("btnPlay").addEventListener("click", () => {
+      const willPlay = !state.playing;
+      if (willPlay && els.bgMotion.value === "reroll") {
+        // Match shape patch to current field so only *motion + temporal coherence* reveal it
+        captureShapePatch();
+      }
+      state.playing = willPlay;
+      updatePlayUI();
+    });
+    $("btnStep").addEventListener("click", () => {
+      state.playing = false;
+      updatePlayUI();
+      tick(true);
+    });
+    $("btnResetPos").addEventListener("click", () => {
+      if (state.shape) {
+        state.sx = (state.W - state.shape.w) / 2;
+        state.sy = (state.H - state.shape.h) / 2;
+      } else {
+        state.sx = 0; state.sy = 0;
+      }
+      state.orbitAngle = 0;
+      renderFrame();
+    });
+
+    // Export
+    $("btnExportWebM").addEventListener("click", () => exportVideo());
+    $("btnExportGIF").addEventListener("click", () => exportGIF());
+    $("btnExportPNG").addEventListener("click", () => exportPNG());
+
+    // Reveal / mask
+    els.showMask.addEventListener("change", () => renderFrame());
+    els.revealMode.addEventListener("change", () => renderFrame());
+
+    // Presets
+    document.querySelectorAll("[data-preset]").forEach((b) => {
+      b.addEventListener("click", () => applyPreset(b.dataset.preset));
+    });
+
+    // Keyboard
+    window.addEventListener("keydown", (e) => {
+      if (e.target.matches("input, textarea, select")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        state.playing = !state.playing;
+        updatePlayUI();
+      } else if (e.code === "KeyR") {
+        regenerateNoise(false);
+      } else if (e.code === "KeyC") {
+        captureShapePatch();
+        toast("PATCH RESCRAPED");
+      }
+    });
+  }
+
+  // ─── Boot ───────────────────────────────────────────────────────────────
+  function init() {
+    wireUI();
+    els.seed.value = state.seed;
+    resizeCanvas(+els.canvasSize.value);
+    // Classic default path: shape moves east across rerolling noise
+    state.sx = state.shape ? state.shape.ox : 40;
+    state.sy = state.shape ? state.shape.oy : 160;
+    updatePlayUI();
+    syncDirUI();
+    requestAnimationFrame(loop);
+    toast("KM-7 ONLINE · WATCH THE FIELD");
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
